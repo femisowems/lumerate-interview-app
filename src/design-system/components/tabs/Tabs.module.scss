@@ -1,0 +1,51 @@
+@use '../../styles/tokens' as tokens;
+
+.root {
+  display: grid;
+  gap: tokens.$spacing-md;
+}
+
+.list {
+  display: flex;
+  align-items: flex-end;
+  gap: tokens.$spacing-xs;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+}
+
+.trigger {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: tokens.$spacing-md tokens.$spacing-lg;
+  background: transparent;
+  color: var(--ds-color-text-secondary);
+  font-size: tokens.$font-size-md;
+  font-weight: tokens.$font-weight-semibold;
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+
+  &:hover {
+    color: var(--ds-color-text-primary);
+    background: var(--ds-color-surface-muted);
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: tokens.$shadow-focus;
+    border-radius: tokens.$borderRadius-sm;
+  }
+}
+
+.active {
+  color: var(--ds-color-text-primary);
+  border-bottom-color: tokens.$color-primary-500;
+}
+
+.panel {
+  display: grid;
+  gap: tokens.$spacing-md;
+}

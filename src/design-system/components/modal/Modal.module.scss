@@ -1,0 +1,76 @@
+@use '../../styles/tokens' as tokens;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: tokens.$spacing-xl;
+  background: var(--ds-color-overlay);
+  backdrop-filter: blur(12px);
+}
+
+.dialog {
+  width: min(100%, 42rem);
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: calc(tokens.$borderRadius-xl + 0.25rem);
+  background: var(--ds-color-surface-elevated);
+  color: var(--ds-color-text-primary);
+  box-shadow: tokens.$shadow-lg;
+  overflow: hidden;
+}
+
+.sm {
+  width: min(100%, 32rem);
+}
+
+.md {
+  width: min(100%, 42rem);
+}
+
+.lg {
+  width: min(100%, 56rem);
+}
+
+.xl {
+  width: min(100%, 68rem);
+}
+
+.header,
+.body,
+.footer {
+  padding: tokens.$spacing-xl;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: tokens.$spacing-lg;
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+}
+
+.title {
+  margin: 0;
+  font-family: tokens.$font-family-display;
+  font-size: tokens.$font-size-2xl;
+  line-height: tokens.$line-height-tight;
+}
+
+.description {
+  margin: tokens.$spacing-sm 0 0;
+  color: var(--ds-color-text-secondary);
+}
+
+.body {
+  display: grid;
+  gap: tokens.$spacing-lg;
+}
+
+.footer {
+  border-top: 1px solid var(--ds-color-border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: tokens.$spacing-md;
+}

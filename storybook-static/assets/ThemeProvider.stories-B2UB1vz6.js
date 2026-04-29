@@ -1,0 +1,5 @@
+import{n as e}from"./chunk-DnJy8xQt.js";import{t}from"./jsx-runtime-BpX3lQ6F.js";import{n,r,t as i}from"./ThemeProvider-Cd___Un4.js";function a(){let{theme:e,toggleTheme:t}=r();return(0,o.jsxs)(`div`,{style:{display:`grid`,gap:`1rem`,maxWidth:`26rem`},children:[(0,o.jsxs)(`strong`,{children:[`Current theme: `,e]}),(0,o.jsx)(`button`,{type:`button`,onClick:t,style:{minHeight:`2.75rem`,border:0,borderRadius:`0.65rem`,background:`#0a2f63`,color:`#ffffff`,fontWeight:700},children:`Toggle theme`})]})}var o,s,c,l;e((()=>{n(),o=t(),s={title:`Design System/Theme`,component:i,tags:[`autodocs`]},c={render:()=>(0,o.jsx)(i,{children:(0,o.jsx)(a,{})})},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  render: () => <ThemeProvider>
+      <ThemeToggleStory />
+    </ThemeProvider>
+}`,...c.parameters?.docs?.source}}},l=[`Playground`]}))();export{c as Playground,l as __namedExportsOrder,s as default};

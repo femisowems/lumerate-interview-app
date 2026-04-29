@@ -1,0 +1,61 @@
+@use '../../styles/tokens' as tokens;
+
+.field {
+  display: grid;
+  gap: tokens.$spacing-sm;
+}
+
+.label {
+  color: var(--ds-color-text-primary);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 tokens.$spacing-lg;
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: tokens.$borderRadius-md;
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text-primary);
+  box-shadow: tokens.$shadow-sm;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+
+  &::placeholder {
+    color: var(--ds-color-text-muted);
+  }
+
+  &:hover {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:focus {
+    outline: 0;
+    border-color: var(--ds-color-focus-ring);
+    box-shadow: tokens.$shadow-focus;
+  }
+}
+
+.invalid {
+  border-color: tokens.$color-danger-500;
+
+  &:focus {
+    border-color: tokens.$color-danger-500;
+    box-shadow: 0 0 0 4px rgba(228, 51, 51, 0.18);
+  }
+}
+
+.helper {
+  color: var(--ds-color-text-secondary);
+  font-size: tokens.$font-size-sm;
+}
+
+.error {
+  color: tokens.$color-danger-500;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+}

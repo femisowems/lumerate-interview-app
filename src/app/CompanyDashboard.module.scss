@@ -1,0 +1,210 @@
+@use '../design-system/styles/tokens' as tokens;
+
+.shell {
+  display: grid;
+  gap: tokens.$spacing-2xl;
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: tokens.$spacing-xl;
+  align-items: end;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: calc(tokens.$borderRadius-xl + 0.35rem);
+  background:
+    linear-gradient(135deg, rgba(216, 167, 0, 0.18), transparent 32%),
+    linear-gradient(180deg, var(--ds-color-surface-elevated), var(--ds-color-surface));
+  box-shadow: tokens.$shadow-lg;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #111111 0%, #d8a700 54%, #111111 100%);
+  }
+}
+
+.heroCopy {
+  display: grid;
+  gap: tokens.$spacing-lg;
+  max-width: 48rem;
+}
+
+.title {
+  margin: 0;
+  font-family: tokens.$font-family-display;
+  font-size: clamp(2.35rem, 4.15vw, 4.2rem);
+  line-height: tokens.$line-height-tight;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--ds-color-text-secondary);
+  font-size: tokens.$font-size-lg;
+}
+
+.heroActions {
+  display: grid;
+  gap: tokens.$spacing-lg;
+  justify-items: end;
+}
+
+.metricCard {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 14rem;
+  padding: tokens.$spacing-lg;
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: tokens.$borderRadius-lg;
+  background: linear-gradient(180deg, var(--ds-color-surface-elevated), var(--ds-color-surface));
+  box-shadow: tokens.$shadow-md;
+}
+
+.metricLabel,
+.metricHint {
+  color: var(--ds-color-text-secondary);
+  font-size: tokens.$font-size-sm;
+}
+
+.metricValue {
+  font-size: tokens.$font-size-2xl;
+  font-weight: tokens.$font-weight-bold;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: tokens.$spacing-lg;
+  padding-top: tokens.$spacing-xs;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.$spacing-lg;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$spacing-sm;
+}
+
+.companyCell {
+  display: grid;
+  gap: 0.25rem;
+
+  span {
+    color: var(--ds-color-text-secondary);
+  }
+}
+
+.emptyState {
+  display: grid;
+  place-items: center;
+  gap: tokens.$spacing-md;
+  padding: 1rem;
+  text-align: center;
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  p {
+    color: var(--ds-color-text-secondary);
+  }
+}
+
+.modalContent {
+  display: grid;
+  gap: tokens.$spacing-xl;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: tokens.$spacing-md;
+
+  article {
+    display: grid;
+    gap: 0.35rem;
+    padding: tokens.$spacing-lg;
+    border: 1px solid var(--ds-color-border-subtle);
+    border-radius: tokens.$borderRadius-lg;
+    background: var(--ds-color-surface);
+    box-shadow: tokens.$shadow-sm;
+
+    span {
+      color: var(--ds-color-text-secondary);
+      font-size: tokens.$font-size-sm;
+    }
+
+    strong {
+      font-size: tokens.$font-size-lg;
+    }
+  }
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  gap: tokens.$spacing-xl;
+
+  h3 {
+    margin: 0 0 tokens.$spacing-md;
+    font-size: tokens.$font-size-md;
+  }
+}
+
+.tagCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$spacing-sm;
+}
+
+.summary {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+  font-size: tokens.$font-size-lg;
+  line-height: tokens.$line-height-relaxed;
+}
+
+.brandLine {
+  width: 4rem;
+  height: 0.25rem;
+  border-radius: tokens.$borderRadius-pill;
+  background: linear-gradient(90deg, #111111 0%, #d8a700 100%);
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .filters,
+  .detailRow,
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions {
+    justify-items: start;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

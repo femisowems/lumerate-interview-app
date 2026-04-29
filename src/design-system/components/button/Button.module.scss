@@ -1,0 +1,107 @@
+@use '../../styles/tokens' as tokens;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$spacing-sm;
+  border: 1px solid transparent;
+  border-radius: tokens.$borderRadius-md;
+  font-weight: tokens.$font-weight-semibold;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+  user-select: none;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: tokens.$shadow-focus;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.spinner {
+  flex: 0 0 auto;
+}
+
+.sm {
+  min-height: 2.25rem;
+  padding: 0 tokens.$spacing-md;
+  font-size: tokens.$font-size-sm;
+}
+
+.md {
+  min-height: 2.75rem;
+  padding: 0 tokens.$spacing-lg;
+  font-size: tokens.$font-size-md;
+}
+
+.lg {
+  min-height: 3.25rem;
+  padding: 0 tokens.$spacing-xl;
+  font-size: tokens.$font-size-lg;
+}
+
+.primary {
+  background: linear-gradient(180deg, tokens.$color-primary-300 0%, tokens.$color-primary-500 100%);
+  color: tokens.$color-neutral-900;
+  box-shadow: tokens.$shadow-md;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(180deg, tokens.$color-primary-200 0%, tokens.$color-primary-300 100%);
+  }
+}
+
+.secondary {
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text-primary);
+  border-color: var(--ds-color-border-subtle);
+  box-shadow: tokens.$shadow-sm;
+
+  &:hover:not(:disabled) {
+    background: var(--ds-color-surface-muted);
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ds-color-text-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-color-surface-muted);
+  }
+}
+
+.danger {
+  background: linear-gradient(180deg, tokens.$color-danger-500 0%, tokens.$color-danger-600 100%);
+  color: tokens.$color-neutral-0;
+  box-shadow: tokens.$shadow-md;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(180deg, tokens.$color-danger-400 0%, tokens.$color-danger-500 100%);
+  }
+}
+
+.loading {
+  pointer-events: none;
+}

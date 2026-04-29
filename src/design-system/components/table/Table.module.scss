@@ -1,0 +1,102 @@
+@use '../../styles/tokens' as tokens;
+
+.tableWrapper {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: calc(tokens.$borderRadius-xl + 0.25rem);
+  background: var(--ds-color-surface);
+  box-shadow: tokens.$shadow-md;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ds-color-text-primary);
+}
+
+.header {
+  background: linear-gradient(180deg, var(--ds-color-surface-elevated) 0%, var(--ds-color-surface) 100%);
+}
+
+.body {
+  background: var(--ds-color-surface);
+}
+
+.row {
+  transition: background-color 120ms ease;
+
+  &:not(:last-child) .cell {
+    border-bottom: 1px solid var(--ds-color-border-subtle);
+  }
+}
+
+.interactive {
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ds-color-surface-muted);
+  }
+}
+
+.headerCell,
+.cell {
+  padding: 1rem 1.1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.headerCell {
+  color: var(--ds-color-text-secondary);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+}
+
+.cell {
+  font-size: tokens.$font-size-sm;
+}
+
+.left {
+  text-align: left;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: tokens.$spacing-sm;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sortIndicator {
+  color: var(--ds-color-text-muted);
+  font-size: tokens.$font-size-xs;
+}
+
+.stateCell {
+  padding: 4rem 1.5rem;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$spacing-md;
+  color: var(--ds-color-text-secondary);
+}

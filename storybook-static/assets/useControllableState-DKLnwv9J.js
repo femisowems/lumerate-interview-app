@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./chunk-DnJy8xQt.js";import{S as n}from"./iframe-CIabZvHJ.js";function r({value:e,defaultValue:t,onChange:n}){let[r,a]=(0,i.useState)(t),o=e!==void 0,s=o?e:r;return[s,(0,i.useCallback)(e=>{let t=typeof e==`function`?e(s):e;o||a(t),n?.(t)},[s,o,n])]}var i,a=t((()=>{i=e(n(),1)}));export{r as n,a as t};
