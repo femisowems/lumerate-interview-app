@@ -10,7 +10,9 @@
     "test:vitest": "vitest run",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
+    "test:all": "npm run test:vitest && npm run test",
     "storybook": "storybook dev -p 6006",
+    "storybook:dev": "storybook dev -p 6006",
     "storybook:build": "storybook build",
     "tokens:build": "node scripts/generate-tokens.mjs",
     "preview": "vite preview"

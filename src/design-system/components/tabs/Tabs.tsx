@@ -1,13 +1,11 @@
 import classNames from 'classnames'
 import {
   createContext,
-  forwardRef,
   useContext,
   useId,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type KeyboardEvent,
-  type ReactNode,
 } from 'react'
 import { useControllableState } from '../../hooks/useControllableState'
 import styles from './Tabs.module.scss'
