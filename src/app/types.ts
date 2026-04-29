@@ -1,14 +1,13 @@
-export interface Company {
+export interface ResearchBrief {
   id: string
-  name: string
+  title: string
   industry: string
-  region: string
-  status: 'Healthy' | 'Monitoring' | 'At Risk'
-  stage: 'Enterprise' | 'Mid-market' | 'Growth'
-  employees: number
-  revenue: number
+  audience: string
+  status: 'Draft' | 'In Review' | 'Published' | 'Trending'
+  sources: number
+  experts: number
+  signal: number
   lastUpdated: string
-  score: number
   tags: string[]
   owner: string
   summary: string

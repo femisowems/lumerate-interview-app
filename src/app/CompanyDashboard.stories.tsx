@@ -3,7 +3,7 @@ import { ThemeProvider } from '@design-system'
 import { CompanyDashboard } from './CompanyDashboard'
 
 const meta: Meta<typeof CompanyDashboard> = {
-  title: 'App/CompanyDashboard',
+  title: 'App/ResearchBriefDashboard',
   component: CompanyDashboard,
   tags: ['autodocs'],
 }

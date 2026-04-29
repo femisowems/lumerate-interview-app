@@ -1,27 +1,19 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { Badge, Button, Input, Modal, Select, Table, Tag, useTheme } from '@design-system'
-import { companies } from './data/companies'
-import type { Company } from './types'
+import { briefs } from './data/briefs'
+import type { ResearchBrief } from './types'
 import styles from './CompanyDashboard.module.scss'
 
-type SortKey = 'name' | 'industry' | 'employees' | 'revenue' | 'score' | 'lastUpdated'
+type SortKey = 'title' | 'industry' | 'sources' | 'experts' | 'signal' | 'lastUpdated'
 
-const industryOptions = ['All industries', ...new Set(companies.map((company) => company.industry))]
-const tagOptions = ['All tags', ...new Set(companies.flatMap((company) => company.tags))]
+const industryOptions = ['All industries', ...new Set(briefs.map((brief) => brief.industry))]
+const tagOptions = ['All tags', ...new Set(briefs.flatMap((brief) => brief.tags))]
 const dateOptions = [
   { value: 'all', label: 'Any time' },
   { value: '30', label: 'Updated in last 30 days' },
   { value: '60', label: 'Updated in last 60 days' },
   { value: '90', label: 'Updated in last 90 days' },
 ]
-
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value * 1_000_000)
-}
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('en-US', {
@@ -31,26 +23,26 @@ function formatDate(value: string) {
   }).format(new Date(value))
 }
 
-function matchesDateFilter(company: Company, days: string) {
+function matchesDateFilter(brief: ResearchBrief, days: string) {
   if (days === 'all') {
     return true
   }
 
   const threshold = new Date()
   threshold.setDate(threshold.getDate() - Number(days))
-  return new Date(company.lastUpdated) >= threshold
+  return new Date(brief.lastUpdated) >= threshold
 }
 
-function getStatusTone(status: Company['status']) {
-  if (status === 'Healthy') {
+function getStatusTone(status: ResearchBrief['status']) {
+  if (status === 'Published' || status === 'Trending') {
     return 'success' as const
   }
 
-  if (status === 'Monitoring') {
+  if (status === 'In Review') {
     return 'warning' as const
   }
 
-  return 'danger' as const
+  return 'neutral' as const
 }
 
 export function CompanyDashboard() {
@@ -59,10 +51,10 @@ export function CompanyDashboard() {
   const [industry, setIndustry] = useState('All industries')
   const [dateRange, setDateRange] = useState('all')
   const [tag, setTag] = useState('All tags')
-  const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null)
+  const [selectedBriefId, setSelectedBriefId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [sortState, setSortState] = useState<{ key: SortKey; direction: 'asc' | 'desc' }>({
-    key: 'score',
+    key: 'signal',
     direction: 'desc',
   })
 
@@ -71,19 +63,19 @@ export function CompanyDashboard() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  const filteredCompanies = useMemo(() => {
+  const filteredBriefs = useMemo(() => {
     const query = search.trim().toLowerCase()
 
-    const filtered = companies.filter((company) => {
+    const filtered = briefs.filter((brief) => {
       const searchMatch =
         query.length === 0 ||
-        [company.name, company.industry, company.region, company.owner, company.summary, ...company.tags]
+        [brief.title, brief.industry, brief.audience, brief.owner, brief.summary, ...brief.tags]
           .join(' ')
           .toLowerCase()
           .includes(query)
-      const industryMatch = industry === 'All industries' || company.industry === industry
-      const tagMatch = tag === 'All tags' || company.tags.includes(tag)
-      const dateMatch = matchesDateFilter(company, dateRange)
+      const industryMatch = industry === 'All industries' || brief.industry === industry
+      const tagMatch = tag === 'All tags' || brief.tags.includes(tag)
+      const dateMatch = matchesDateFilter(brief, dateRange)
 
       return searchMatch && industryMatch && tagMatch && dateMatch
     })
@@ -102,7 +94,7 @@ export function CompanyDashboard() {
     })
   }, [dateRange, industry, search, sortState.direction, sortState.key, tag])
 
-  const selectedCompany = filteredCompanies.find((company) => company.id === selectedCompanyId) ?? null
+  const selectedBrief = filteredBriefs.find((brief) => brief.id === selectedBriefId) ?? null
 
   const activeFilterCount = [search, industry !== 'All industries', dateRange !== 'all', tag !== 'All tags'].filter(
     Boolean,
@@ -123,8 +115,9 @@ export function CompanyDashboard() {
           <Badge tone="primary">Industry intelligence dashboard</Badge>
           <h1 className={styles.title}>Powering informed industry conversations.</h1>
           <p className={styles.subtitle}>
-            Search, filter, and inspect company records across industries, dates, and account tags. The demo is
-            styled to feel closer to Lumerate’s brand: editorial, direct, and focused on smart research workflows.
+            Search, filter, and inspect live research briefs across industries, dates, and topic tags. The demo is
+            styled to feel closer to Lumerate’s brand: editorial, direct, and focused on collaborative research
+            workflows.
           </p>
         </div>
         <div className={styles.heroActions}>
@@ -133,19 +126,19 @@ export function CompanyDashboard() {
           </Button>
           <div className={styles.metricCard}>
             <span className={styles.metricLabel}>Research coverage</span>
-            <strong className={styles.metricValue}>{companies.length} accounts</strong>
+            <strong className={styles.metricValue}>{briefs.length} briefs</strong>
             <span className={styles.metricHint}>{activeFilterCount} live filters in view</span>
           </div>
         </div>
       </header>
 
-      <section className={styles.filters} aria-label="Company filters">
+      <section className={styles.filters} aria-label="Brief filters">
         <Input
           label="Search"
-          placeholder="Search companies, owners, tags, regions"
+          placeholder="Search briefs, owners, tags, audiences"
           value={search}
           onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
-          helperText="Search across name, industry, owner, region, summary, and tags."
+          helperText="Search across title, industry, owner, audience, summary, and tags."
         />
         <Select
           label="Industry"
@@ -184,7 +177,7 @@ export function CompanyDashboard() {
 
       <Table
         columns={7}
-        aria-label="Company intelligence table"
+        aria-label="Research brief intelligence table"
         sortState={sortState}
         onSortChange={(nextSortState: { key: string; direction: 'asc' | 'desc' }) =>
           setSortState(nextSortState as { key: SortKey; direction: 'asc' | 'desc' })
@@ -192,20 +185,20 @@ export function CompanyDashboard() {
       >
         <Table.Header>
           <Table.Row>
-            <Table.HeaderCell sortKey="name" sortable>
-              Company
+            <Table.HeaderCell sortKey="title" sortable>
+              Brief
             </Table.HeaderCell>
             <Table.HeaderCell sortKey="industry" sortable>
               Industry
             </Table.HeaderCell>
-            <Table.HeaderCell sortKey="employees" sortable align="right">
-              Employees
+            <Table.HeaderCell sortKey="sources" sortable align="right">
+              Sources
             </Table.HeaderCell>
-            <Table.HeaderCell sortKey="revenue" sortable align="right">
-              Revenue
+            <Table.HeaderCell sortKey="experts" sortable align="right">
+              Experts
             </Table.HeaderCell>
-            <Table.HeaderCell sortKey="score" sortable align="right">
-              Score
+            <Table.HeaderCell sortKey="signal" sortable align="right">
+              Signal
             </Table.HeaderCell>
             <Table.HeaderCell sortKey="lastUpdated" sortable>
               Updated
@@ -217,30 +210,30 @@ export function CompanyDashboard() {
           loading={loading}
           emptyState={
             <div className={styles.emptyState}>
-              <h2>No companies match these filters</h2>
+              <h2>No briefs match these filters</h2>
               <p>Try broadening the search or clearing the active filters.</p>
               <Button variant="secondary" onClick={clearFilters}>
                 Reset filters
               </Button>
             </div>
           }
-          loadingLabel="Loading companies"
+          loadingLabel="Loading briefs"
         >
-          {filteredCompanies.map((company) => (
-            <Table.Row key={company.id} interactive onClick={() => setSelectedCompanyId(company.id)}>
+          {filteredBriefs.map((brief) => (
+            <Table.Row key={brief.id} interactive onClick={() => setSelectedBriefId(brief.id)}>
               <Table.Cell>
-                <div className={styles.companyCell}>
-                  <strong>{company.name}</strong>
-                  <span>{company.region}</span>
+                <div className={styles.briefCell}>
+                  <strong>{brief.title}</strong>
+                  <span>{brief.audience}</span>
                 </div>
               </Table.Cell>
-              <Table.Cell>{company.industry}</Table.Cell>
-              <Table.Cell align="right">{company.employees.toLocaleString()}</Table.Cell>
-              <Table.Cell align="right">{formatCurrency(company.revenue)}</Table.Cell>
-              <Table.Cell align="right">{company.score}</Table.Cell>
-              <Table.Cell>{formatDate(company.lastUpdated)}</Table.Cell>
+              <Table.Cell>{brief.industry}</Table.Cell>
+              <Table.Cell align="right">{brief.sources.toLocaleString()}</Table.Cell>
+              <Table.Cell align="right">{brief.experts.toLocaleString()}</Table.Cell>
+              <Table.Cell align="right">{brief.signal}</Table.Cell>
+              <Table.Cell>{formatDate(brief.lastUpdated)}</Table.Cell>
               <Table.Cell align="center">
-                <Badge tone={getStatusTone(company.status)}>{company.status}</Badge>
+                <Badge tone={getStatusTone(brief.status)}>{brief.status}</Badge>
               </Table.Cell>
             </Table.Row>
           ))}
@@ -248,62 +241,62 @@ export function CompanyDashboard() {
       </Table>
 
       <Modal
-        open={Boolean(selectedCompany)}
-        title={selectedCompany?.name ?? ''}
-        description={selectedCompany ? `${selectedCompany.industry} · ${selectedCompany.region}` : undefined}
+        open={Boolean(selectedBrief)}
+        title={selectedBrief?.title ?? ''}
+        description={selectedBrief ? `${selectedBrief.industry} · ${selectedBrief.audience}` : undefined}
         size="lg"
-        onClose={() => setSelectedCompanyId(null)}
+        onClose={() => setSelectedBriefId(null)}
         footer={
-          <Button variant="secondary" onClick={() => setSelectedCompanyId(null)}>
+          <Button variant="secondary" onClick={() => setSelectedBriefId(null)}>
             Close panel
           </Button>
         }
       >
-        {selectedCompany ? (
+        {selectedBrief ? (
           <div className={styles.modalContent}>
             <div className={styles.summaryGrid}>
               <article>
                 <span>Owner</span>
-                <strong>{selectedCompany.owner}</strong>
+                <strong>{selectedBrief.owner}</strong>
               </article>
               <article>
-                <span>Stage</span>
-                <strong>{selectedCompany.stage}</strong>
+                <span>Sources</span>
+                <strong>{selectedBrief.sources}</strong>
               </article>
               <article>
-                <span>Employees</span>
-                <strong>{selectedCompany.employees.toLocaleString()}</strong>
+                <span>Experts</span>
+                <strong>{selectedBrief.experts}</strong>
               </article>
               <article>
-                <span>Revenue</span>
-                <strong>{formatCurrency(selectedCompany.revenue)}</strong>
+                <span>Signal</span>
+                <strong>{selectedBrief.signal}</strong>
               </article>
               <article>
-                <span>Score</span>
-                <strong>{selectedCompany.score}</strong>
+                <span>Status</span>
+                <strong>{selectedBrief.status}</strong>
               </article>
               <article>
                 <span>Updated</span>
-                <strong>{formatDate(selectedCompany.lastUpdated)}</strong>
+                <strong>{formatDate(selectedBrief.lastUpdated)}</strong>
               </article>
             </div>
             <div className={styles.detailRow}>
               <div>
                 <h3>Status</h3>
-                <Badge tone={getStatusTone(selectedCompany.status)}>{selectedCompany.status}</Badge>
+                <Badge tone={getStatusTone(selectedBrief.status)}>{selectedBrief.status}</Badge>
               </div>
               <div>
                 <h3>Tags</h3>
                 <div className={styles.tagCloud}>
-                  {selectedCompany.tags.map((companyTag) => (
-                    <Tag key={companyTag} tone="primary">
-                      {companyTag}
+                  {selectedBrief.tags.map((briefTag) => (
+                    <Tag key={briefTag} tone="primary">
+                      {briefTag}
                     </Tag>
                   ))}
                 </div>
               </div>
             </div>
-            <p className={styles.summary}>{selectedCompany.summary}</p>
+            <p className={styles.summary}>{selectedBrief.summary}</p>
           </div>
         ) : null}
       </Modal>
